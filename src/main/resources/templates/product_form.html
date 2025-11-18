@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Nuevo producto')}"></head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<main class="page">
+  <h1 class="page-title"
+      th:text="${#lists.isEmpty(product.id) ? 'Nuevo producto' : 'Editar producto'}">
+    Nuevo producto
+  </h1>
+
+  <section class="card form-card">
+    <form th:action="@{/admin/products/save}" method="post" th:object="${product}" class="form-grid">
+
+      <input type="hidden" th:field="*{id}"/>
+
+      <!-- Nombre -->
+      <div class="form-group">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" th:field="*{name}" required/>
+      </div>
+
+      <!-- Precio -->
+      <div class="form-group">
+        <label for="price">Precio</label>
+        <input id="price" type="number" step="0.01" th:field="*{price}" required/>
+      </div>
+
+      <!-- Descripción -->
+      <div class="form-group form-group-full">
+        <label for="description">Descripción</label>
+        <textarea id="description" rows="4" th:field="*{description}"></textarea>
+      </div>
+
+      <!-- Imagen -->
+      <div class="form-group">
+        <label for="image">Imagen (URL)</label>
+        <input id="image" type="text" th:field="*{image}"/>
+      </div>
+
+      <!-- Categoría: mandamos categoryId -->
+      <div class="form-group">
+        <label for="categoryId">Categoría</label>
+        <select id="categoryId" name="categoryId" required>
+          <option value="" disabled
+                  th:selected="${product.category == null}">Selecciona una categoría</option>
+          <option th:each="c : ${categories}"
+                  th:value="${c.id}"
+                  th:text="${c.name}"
+                  th:selected="${product.category != null and product.category.id == c.id}">
+          </option>
+        </select>
+      </div>
+
+      <div class="form-actions form-group-full">
+        <a href="/admin/products" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+
+    </form>
+  </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

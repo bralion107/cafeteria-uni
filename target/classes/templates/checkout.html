@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments :: head('Confirmar pedido')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="container">
+    <h1 class="page-title">Confirmar pedido</h1>
+
+    <div class="alert-info">
+        Total a pagar en mostrador:
+        <b th:text="'$ ' + ${#numbers.formatDecimal(total,1,2)}">$0.00</b>
+    </div>
+
+    <div class="card form-card">
+        <form th:action="@{/order/place}" method="post" th:object="${order}" class="form">
+            <div class="form-row">
+                <label>Nombre</label>
+                <input th:field="*{customerName}" placeholder="Tu nombre"/>
+                <div class="field-error" th:if="${#fields.hasErrors('customerName')}"
+                     th:errors="*{customerName}"></div>
+            </div>
+
+            <div class="form-row">
+                <label>Teléfono</label>
+                <input th:field="*{phone}" placeholder="55..."/>
+                <div class="field-error" th:if="${#fields.hasErrors('phone')}"
+                     th:errors="*{phone}"></div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-outline btn-sm" href="/cart">Regresar</a>
+                <button class="btn btn-primary btn-sm" type="submit">Hacer pedido</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

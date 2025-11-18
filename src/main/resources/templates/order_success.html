@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments :: head('Pedido realizado')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="container">
+    <div class="card form-card">
+        <h1 class="page-title">¡Listo!</h1>
+        <p>
+            Tu pedido
+            <b>#<span th:text="${orderId}">0</span></b>
+            fue registrado.
+        </p>
+        <p>
+            Muéstrate en caja y menciona tu nombre o el número para pagarlo y recogerlo.
+        </p>
+
+        <div class="form-actions">
+            <a class="btn btn-primary" href="/">Volver al menú</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

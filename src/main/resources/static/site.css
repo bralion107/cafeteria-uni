@@ -1,0 +1,247 @@
+/* ---------- Reset sencillo ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f7fb;
+  color: #4476e4;
+}
+
+/* ---------- Layout general ---------- */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* ---------- Navbar ---------- */
+nav {
+  max-width: 1100px;
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  background: #5480e5;
+  border-radius: 999px;
+  display: flex;
+  gap: 12px;
+}
+
+nav .btn {
+  background: #e5f0ff;
+  color: #08b79a;
+  text-decoration: none;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+}
+
+nav .btn:hover {
+  background: #d0e3ff;
+}
+
+/* ---------- Hero / título ---------- */
+.hero {
+  max-width: 1100px;
+  margin: 16px auto;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #22c1c3, #4facfe);
+  color: white;
+}
+
+.hero h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+
+.hero p {
+  margin: 0;
+}
+
+/* ---------- Chips ---------- */
+.chips {
+  max-width: 1100px;
+  margin: 0 auto 12px;
+  padding: 0 16px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e5f0ff;
+  font-size: 13px;
+}
+
+/* ---------- Tarjetas de productos ---------- */
+.grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.09);
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  height: 190px;         /* controla el alto de la foto */
+  border-radius: 12px;
+  object-fit: cover;     /* recorta sin deformar */
+}
+
+.card h3 {
+  margin: 10px 6px 4px;
+  font-size: 18px;
+}
+
+.card p {
+  margin: 0 6px 8px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.card strong {
+  margin: 0 6px 8px;
+  font-size: 16px;
+}
+
+.card .btn-success {
+  align-self: flex-end;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 16px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.card .btn-success:hover {
+  background: #15803d;
+}
+
+/* ---------- Tablas / carrito ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+th, td {
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+thead {
+  background: #eef2ff;
+}
+
+tfoot td {
+  font-weight: 600;
+}
+
+/* Botones genéricos */
+button,
+.btn-primary,
+.btn-secondary {
+  border-radius: 999px;
+  border: none;
+  padding: 6px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-primary,
+button[type="submit"] {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+/* ---------- Formularios bonitos (admin / checkout) ---------- */
+.page-title {
+  max-width: 1100px;
+  margin: 16px auto 12px;
+  padding: 0 16px;
+  font-size: 24px;
+}
+
+.form-card {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  border-radius: 10px;
+  border: 1px solid #d4d4d8;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ---------- Panel admin ---------- */
+.admin-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}

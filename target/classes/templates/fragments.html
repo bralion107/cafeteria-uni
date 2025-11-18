@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"/>
+    <title th:text="${title}">Cafetería Uni</title>
+    <link rel="stylesheet" th:href="@{/site.css}"/>
+
+</head>
+
+<body>
+
+<header th:fragment="navbar" class="topbar">
+    <div class="topbar__inner">
+        <nav class="topbar__nav">
+            <a th:href="@{/}" class="nav-btn">Inicio</a>
+            <a th:href="@{/cart}" class="nav-btn">Carrito</a>
+            <a th:href="@{/admin}" class="nav-btn">Admin</a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="footer">
+    <div class="footer__inner">
+    
+    </div>
+</footer>
+
+</body>
+</html>

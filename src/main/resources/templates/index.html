@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments :: head('Menú del día')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="container">
+    <section class="hero">
+        <div>
+            <h1>Menú del día</h1>
+            <p>Estanquillo verde</p>
+        </div>
+    </section>
+
+    <div class="chips">
+        <span class="chip chip-active">Todo</span>
+        <!-- Si después filtras por categoría, aquí puedes generar chips con enlaces -->
+    </div>
+
+    <section class="grid">
+        <article class="card" th:each="p : ${products}">
+            <div class="card__image-wrapper">
+                <img th:if="${p.image}" th:src="${p.image}" alt="" class="card__image"/>
+                <div th:if="${p.image == null}" class="card__image card__image--placeholder">
+                    Sin imagen
+                </div>
+            </div>
+
+            <div class="card__body">
+                <h3 class="card__title" th:text="${p.name}">Nombre</h3>
+                <p class="card__text" th:text="${p.description}">Descripción</p>
+                <div class="card__footer">
+                    <span class="price"
+                          th:text="'$ ' + ${#numbers.formatDecimal(p.price,1,'POINT',2,'POINT')}">0.00</span>
+
+                    <form th:action="@{'/cart/add/' + ${p.id}}" method="post">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Agregar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

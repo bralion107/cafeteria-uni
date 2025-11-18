@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments :: head('Categoría')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="container">
+    <h1 class="page-title"
+        th:text="${category.id} == null ? 'Nueva categoría' : 'Editar categoría'">Categoría</h1>
+
+    <div class="card form-card">
+        <form th:action="@{/admin/categories/save}" method="post" th:object="${category}" class="form">
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-row">
+                <label>Nombre</label>
+                <input type="text" th:field="*{name}" required/>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/admin/categories}" class="btn btn-outline btn-sm">Cancelar</a>
+                <button type="submit" class="btn btn-primary btn-sm">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments :: head('Panel de administración')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="container">
+    <section class="hero hero--small">
+        <div>
+            <h1>Panel de administración</h1>
+            <p>Solo uso interno de la cafetería.</p>
+        </div>
+    </section>
+
+    <div class="admin-grid">
+        <a th:href="@{/admin/categories}" class="admin-card">
+            <h3>Categorías</h3>
+            <p>Crear, editar y eliminar categorías de productos.</p>
+        </a>
+        <a th:href="@{/admin/products}" class="admin-card">
+            <h3>Productos</h3>
+            <p>Gestiona los platillos y bebidas del menú.</p>
+        </a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

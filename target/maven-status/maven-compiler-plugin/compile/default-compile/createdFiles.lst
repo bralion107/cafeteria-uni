@@ -1,0 +1,13 @@
+com\cafeteria\model\Product.class
+com\cafeteria\repo\ProductRepository.class
+com\cafeteria\controller\AdminController.class
+com\cafeteria\model\Category.class
+com\cafeteria\controller\HomeController.class
+com\cafeteria\repo\OrderRepository.class
+com\cafeteria\repo\CategoryRepository.class
+com\cafeteria\controller\CartController.class
+com\cafeteria\model\OrderItem.class
+com\cafeteria\CafeteriaUniApplication.class
+com\cafeteria\service\CartService.class
+com\cafeteria\model\Order.class
+com\cafeteria\controller\OrderController.class

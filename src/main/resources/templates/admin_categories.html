@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments :: head('Categorías')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <h1 class="page-title">Categorías</h1>
+        <a th:href="@{/admin/categories/new}" class="btn btn-primary btn-sm">Nueva categoría</a>
+    </div>
+
+    <div class="card form-card">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th class="text-right">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${categories}">
+                <td th:text="${c.id}">1</td>
+                <td th:text="${c.name}">Nombre</td>
+                <td class="text-right">
+                    <a th:href="@{'/admin/categories/edit/' + ${c.id}}" class="btn-link">Editar</a>
+                    <a th:href="@{'/admin/categories/delete/' + ${c.id}}"
+                       onclick="return confirm('¿Eliminar esta categoría?')" class="btn-link btn-link--danger">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
